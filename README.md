@@ -71,7 +71,8 @@ image is linked at MCU address `0x400`, so MCU address = image offset +
 - `analysis/symbols.toml` — named functions, labels, RAM fields, tables and
   never-patch ranges, checked against the binary by `tests/test_facts.py`
 - `patches/<name>/` — a patch set: `patch.S` and `sites.toml`
-- `releases/<id>.toml` — what was (or will be) flashed, with its image hash
+- `releases/<id>.toml` — what was (or will be) flashed, with its image hash; the
+  message of the tag `release/<id>` holds the release notes (`just release`)
 - `devices.toml` — every flashed valve and flash
 - `tests/` — synthetic-OTA tests, fact tests, emulated behaviour, golden hashes
 

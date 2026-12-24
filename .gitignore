@@ -10,3 +10,6 @@ __pycache__/
 
 # Vendor firmware and build output: fetched by `just fetch`, never committed
 work/
+
+# Working notes, such as the notes of the next release
+.scratch/

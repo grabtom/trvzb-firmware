@@ -24,7 +24,13 @@ Guidelines for agents working in this repository.
    and its emulated tests; `just test` must pass.
 2. Add `releases/<id>.toml` without `sha512`; `just build <id>` prints the
    hash. Review `just verify <id>`: every check PASS, every site listing read.
-3. Record the hash in the manifest, commit, and tag `release/<id>`.
+3. Record the hash in the manifest and commit. Write the release notes into a
+   file that git ignores (`.scratch/notes.md`), for whoever has the valve: a
+   summary, the steps by hand in an alert block, the rest in `<details>`.
+   `just release <id> .scratch/notes.md` pushes the commit and the tag
+   `release/<id>` with the notes as its message, and makes the forge's release
+   with `tea`. The tag is public on the mirror: name nothing private in the
+   notes. Never attach an image to the release: it contains the vendor's code.
 4. Flash only with explicit approval for that release. Its MCU version must be
    above the installed one on the target valve (see `devices.toml`). A new
    valve's entry in the Home Assistant stack's Zigbee2MQTT template (enkidu,
