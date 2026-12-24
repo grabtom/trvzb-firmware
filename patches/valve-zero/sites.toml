@@ -1,0 +1,32 @@
+name = "valve-zero"
+regions = ["valve_close_call", "screen_direction_wake_call", "calibration_schedule_trigger", "code_cave"]
+
+[[site]]
+name = "close_call"
+offset = 0x4b2c
+max_length = 4
+
+[[site]]
+name = "screen_direction_wake"
+offset = 0x5216
+max_length = 4
+
+[[site]]
+name = "schedule_condition"
+offset = 0x5dca
+max_length = 0x12
+
+[[site]]
+name = "schedule_push"
+offset = 0x5df8
+max_length = 0x20
+
+[[site]]
+name = "cave_close"
+offset = 0x7948
+max_length = 0x28
+
+[[site]]
+name = "cave_request"
+offset = 0x7970
+max_length = 0x28

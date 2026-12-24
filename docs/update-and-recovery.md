@@ -138,7 +138,7 @@ leaves the settings layout alone.
 
 - Patch only inside declared regions. Each patch set lists, in its
   `sites.toml`, the `analysis/symbols.toml` regions it may touch, and the build
-  refuses any site outside them: today `ui_main_screen` and `code_cave`. The
+  refuses any site outside them. The
   never-patch ranges (startup, scatter loader, vector copy, reset, flash driver,
   UART parser, frame send, update handlers, slot-base table, data-init table,
   RAM code and data) stay as a backstop. Patching any of those risks the only

@@ -1,0 +1,15 @@
+# Only for valves whose MCU still runs stock 1.3.1 (0xfc11/0x0011 reads
+# 01 02 13 01); a valve on 1.3.2 or above refuses it.
+# Built from Sonoff's 1.4.9, not the pinned 1.4.4: build and verify with
+# TRVZB_OTA=work/trvzb_v1.4.9.ota. Both carry the same application-MCU firmware.
+# The header version differs from the one built into the SoC (inferred: 5129,
+# 0x1409; read genOta currentFileVersion before flashing): flash only with the
+# ABORT extension loaded, or the SoC re-installs it on every boot
+# (docs/update-and-recovery.md). Not flashed yet; delivery on SoC 1.4.9 is unproven.
+
+id = "1.4.10-valve-zero"
+stock_sha512 = "884ae0dfcc0404d8ffe1de107a52c78f6d6a9539588afc5a954ab587cd08fc6c912d1461d6ab35742315c9cfb8c9e2430f059b282446a46593e1efb7c460845a"
+mcu_version = "1.3.2"
+file_version = 0x1410
+patch_set = "patches/valve-zero"
+sha512 = "01c8ad38a1ab426c1ee1de6522ccb8daed2a3282cbd3dea90ce870aa19fe230eec7195e3d0663d927166bc0e607b7524b03401de748126a05a32363debb08852"

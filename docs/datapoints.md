@@ -41,7 +41,7 @@ list.
 | 124 | value | 1..10 | settings `+0xb` | low |
 | 125 | value | heating-on hysteresis threshold, stored as `50 − v`; likely `temperature_accuracy` | settings `+7` | high (role) / medium (attribute) |
 | 126 | value | heating-off hysteresis threshold, stored as `v − 50` | settings `+0x17` | high |
-| 127 | enum | screen direction, 0 or 2; the same field the configuration key's 3 s press toggles | settings `+0xa` | high |
+| 127 | enum | screen direction, 0 or 2; the same field the configuration key's 3 s press toggles. Any non-zero value is stored as 2; `patches/valve-zero` gives 3 and 100-150 a meaning of their own ([control-flow.md](control-flow.md)) | settings `+0xa` | high |
 | 128, 130 | raw | schedule / time payloads | `0x6cb8`, `0x6d70` | low-medium |
 | 131 | raw | report only: a 2-byte value from `0x3e64` (report table at `0x5b5c`, case 19) | — | high |
 | 129 | enum | report only, from `0x646c` | — | medium |

@@ -168,3 +168,30 @@ Mode numbering: medium-high confidence.
   framebuffer holds the left character's font glyph in byte 0 and the right in
   byte 2; in direction 2 each glyph is turned 180° (segments a↔d, b↔e, c↔f)
   and the two are swapped (`tests/test_emulator_stock_display.py`).
+
+## Travel calibration and the closed position
+
+Proven from the image unless marked.
+
+- Valve state (`0x200003a8` `+3`, set by `0x4a3c`): 0 reset or failed, 1 retract
+  to the open end (`0x4954`, up to 1560 steps), 2 wait, 3 close until a motor
+  reading crosses a threshold (`0x43c4`, up to 780 steps), 4 in service. The
+  place where state 3 stops becomes 0 %; travel is closing steps minus idle steps.
+- A normal move (`0x4ac0`) runs exactly the difference in steps. It has no
+  end-stop check and never corrects the position, so steps lost while closing
+  leave the valve open at a reported 0 % (inferred; it matches valves that heat
+  at 0 % until recalibrated).
+- Screen 3, `CA`, runs the whole calibration unattended. Stock opens it from
+  `0x5db8` on weekday 1 at 12:xx, above 5 °C and with the battery above 20 %, and
+  after a restart when settings `+5` is set. On failure it leaves state 0 and
+  clears `0x20000336`, and the knob is needed.
+- `patches/valve-zero` drives extra steps (20 by default) on every move to 0 %
+  and replaces the weekday and hour tests with a request. Datapoint 127 carries
+  both: 3 is the request, 100-150 sets the margin to 0-50 steps until a restart.
+  Stock handles the write first, so any of these values also sets the screen
+  direction to 2 and saves the settings; writing 0 afterwards turns the screen
+  back and keeps the request and the margin.
+- The margin is not added back on opening. If the extra steps move the pin
+  instead of stalling at the end stop, each cycle closes that much deeper
+  (arithmetic proven, behaviour of the mechanism unknown): measure the opening
+  at which flow starts over several cycles before relying on it.
