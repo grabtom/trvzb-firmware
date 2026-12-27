@@ -253,9 +253,10 @@ extension was removed at 22:46:30. No power cut was tested.
 **Device before:** battery 100 %, mode off, screen direction 2, temperature
 calibration -1.2, accuracy -0.6, idle steps 218, closing steps 562.
 
-**Device after:** unlike the flashes above, several attributes read as their
-defaults: screen direction 0, temperature calibration 0, accuracy -1.0, idle
-and closing steps and all three voltages 0. Mode off with 7 °C, frost
-protection 7 °C and the opening degrees are unchanged. Whether the MCU lost its
-settings or only the SoC's copies were reset is open; the direction in which
-the screen is drawn tells.
+**Device after:** the valve lay loose, off the radiator, and the travel
+calibration after the restart failed: the screen showed `F5` (Sonoff's FAQ: no
+valve detected), and idle steps, closing steps and all three voltages read 0.
+Screen direction, temperature calibration and accuracy read as defaults too
+(0, 0, -1.0), but only in the SoC's copies: after two presses of the knob
+(`F5` -> `iN` -> `Ad`) they read 2, -1.2 and -0.6 again, so the MCU kept its
+settings. Calibration in the air gave idle steps 30 and closing steps 750.
