@@ -225,3 +225,37 @@ and wrote the opening in every mode. Tested on the valve the same evening:
   returns to auto with the thermostat on;
 - an opening set remotely while in auto (as the slider does) switches to
   manual and keeps the value.
+
+## 4. Version-strings-only image on SoC 1.4.9 (1.4.10 / MCU 1.3.2)
+
+**Question:** does a valve on SoC 1.4.9 accept a self-supplied image, and does
+the ABORT end the update there as on 1.4.4?
+
+**Image:** release `1.4.10-verstest`: stock 1.4.9 with 10 version bytes changed
+and no code byte. SHA-512:
+
+```
+81482586e0e609302daea9ab658d0a9bffec5552a603d5936f811d69e6c98b13
+a983f540a6102e53e2a60e3155dc380e6076d1c9681ed8a7eb958a7465d0d786
+```
+
+**Delivery:** Zigbee2MQTT 2.14.3, `ezsp` adapter, ABORT extension armed for
+`0x1410`. The index went into the request itself (`"url": "ota/<index>.json"` in
+`bridge/request/device/ota_update/update`), so neither the configuration nor
+Zigbee2MQTT's own index was touched. Started at 21:39:13 local time on
+2026-12-27, last block about 22:12:45, `UpgradeEndRequest` for 5136 at
+22:34:56, aborted in the same second. No further request and no rejoin until the
+extension was removed at 22:46:30. No power cut was tested.
+
+**Outcome: accepted.** `0xfc11`/`0x0011` went from `01 02 13 01` to
+`01 02 13 02`.
+
+**Device before:** battery 100 %, mode off, screen direction 2, temperature
+calibration -1.2, accuracy -0.6, idle steps 218, closing steps 562.
+
+**Device after:** unlike the flashes above, several attributes read as their
+defaults: screen direction 0, temperature calibration 0, accuracy -1.0, idle
+and closing steps and all three voltages 0. Mode off with 7 °C, frost
+protection 7 °C and the opening degrees are unchanged. Whether the MCU lost its
+settings or only the SoC's copies were reset is open; the direction in which
+the screen is drawn tells.

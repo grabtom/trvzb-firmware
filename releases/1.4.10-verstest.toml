@@ -1,0 +1,12 @@
+# Stock 1.4.9 with raised versions only: does a valve on SoC 1.4.9 accept a
+# self-supplied image, and does the ABORT end the update there as on 1.4.4?
+# Built from Sonoff's 1.4.9, not the pinned 1.4.4: build and verify with
+# TRVZB_OTA=work/trvzb_v1.4.9.ota. The header version differs from the one built
+# into the SoC (5129): flash only with the ABORT extension loaded
+# (docs/update-and-recovery.md).
+
+id = "1.4.10-verstest"
+stock_sha512 = "884ae0dfcc0404d8ffe1de107a52c78f6d6a9539588afc5a954ab587cd08fc6c912d1461d6ab35742315c9cfb8c9e2430f059b282446a46593e1efb7c460845a"
+mcu_version = "1.3.2"
+file_version = 0x1410
+sha512 = "81482586e0e609302daea9ab658d0a9bffec5552a603d5936f811d69e6c98b13a983f540a6102e53e2a60e3155dc380e6076d1c9681ed8a7eb958a7465d0d786"
