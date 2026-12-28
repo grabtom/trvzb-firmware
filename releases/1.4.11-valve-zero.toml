@@ -4,7 +4,7 @@
 # TRVZB_OTA=work/trvzb_v1.4.9.ota. Both carry the same application-MCU firmware.
 # The header version differs from the one built into the SoC (5129): flash only
 # with the ABORT extension loaded, or the SoC re-installs it on every boot
-# (docs/update-and-recovery.md). Not flashed yet.
+# (docs/update-and-recovery.md). Flashed: docs/experiments.md, section 5.
 
 id = "1.4.11-valve-zero"
 stock_sha512 = "884ae0dfcc0404d8ffe1de107a52c78f6d6a9539588afc5a954ab587cd08fc6c912d1461d6ab35742315c9cfb8c9e2430f059b282446a46593e1efb7c460845a"

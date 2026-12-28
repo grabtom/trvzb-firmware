@@ -260,3 +260,59 @@ Screen direction, temperature calibration and accuracy read as defaults too
 (0, 0, -1.0), but only in the SoC's copies: after two presses of the knob
 (`F5` -> `iN` -> `Ad`) they read 2, -1.2 and -0.6 again, so the MCU kept its
 settings. Calibration in the air gave idle steps 30 and closing steps 750.
+
+## 5. The valve-zero patch on SoC 1.4.9 (1.4.11 / MCU 1.3.3)
+
+**Question:** does the patched image boot, and does the SoC pass a screen
+direction of 3 (and so 100-150) to the MCU unchanged?
+
+**Image:** release `1.4.11-valve-zero`: stock 1.4.9 with `patches/valve-zero`
+and the version strings, 198 bytes changed. SHA-512:
+
+```
+55035e3be7943b61b4dc9bf0f2fb00b682107306b1e22c388a4c295a73bf7b50
+54145e460772f2a659b0ee253c7b6d50f3c546cc3b27ffec59d094963db0f603
+```
+
+**Before (valve-5, mounted, MCU 1.3.2):** battery 100 %, mode heat, setpoint 22
+°C, opening and closing degree 100, idle steps 53, closing steps 358, limit
+voltages 2744 / 2781. Flow, judged by ear with 69 °C supply: silent at 7, 8 and
+9 %, a faint hiss from 10 %; a second run after 100 % -> 0 %, at 9 and 10 %
+only, gave the same. Smart temperature control (`0x6017` = 2) had to be off:
+with it on, the valve ignores the opening and closing degree.
+
+**Delivery:** as in experiment 4, ABORT extension armed for `0x1411`. Started
+at 23:23 local time on 2026-12-27, last block about 23:56:40, MCU restart about
+00:08:14, `UpgradeEndRequest` for 5137 at 00:10:30, aborted in the same second.
+No further request until the extension was removed at 00:22:58.
+
+**Outcome: accepted and running.** `0xfc11`/`0x0011` reads `01 02 13 03`. The
+calibration after the restart passed by itself (idle 49, closing 366, limit
+voltages 1803 / 2608), battery 100 %, and all settings were kept. A write of 3
+at 00:21:43 started the calibration: the owner saw `CA`, so **the SoC passes the
+value through**. Two more requests, through the converter at 00:39:23 and
+00:43:06, gave no visible `CA`, though the owner heard the motor. The screen was
+asleep at the second and may have been at the first: the `CA` screen (`0x2924`)
+draws without waking the display (from the image).
+
+The reported steps and limit voltages stayed as after the restart all three
+times. A normal move flags only datapoint 116 for sending (`0x4b5a`), and no
+call of the report function `0x4bb8` found by static search flags 112-115, so
+after a calibration on request these readings are probably old.
+
+**Margin of 20 steps:** it drives the motor against more load: the motor voltage
+while closing went from 1417-1434 to 1761-2003. Flow by ear, supply cooling from
+55 to 48 °C: from 14 % after the two calibrations, 14 % again after one more
+closing, 16 % after eleven more (0 % -> 12 % -> 0 %). So the margin does not add
+up in full (that would be about 70 points); a slow drift is possible but within
+what this method can miss. The step from 10 to 14 % probably comes from the
+calibration, not the margin (inferred, by ear): after one more calibration the
+owner found 14 % again going from 100 % straight to 13 %, with no closing to 0 %
+and so no margin, and the calibration itself does not use it. The start of flow
+shifts a little with every calibration.
+
+**Not tested yet:** a margin other than the default (writes of 100-150 very
+probably pass like 3, but none was seen to take effect), the threshold after
+many cycles without a calibration, and a restart after a write of 3.
+
+`tools/zigbee2mqtt/valve-zero-converter.mjs` adds both controls to Zigbee2MQTT.

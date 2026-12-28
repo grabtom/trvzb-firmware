@@ -79,3 +79,10 @@ date = 2026-12-27
 installed_file_version = 5129
 mcu_version = "1.3.2"
 mcu_version_evidence = "0xfc11/0x0011 reads 01 02 13 02 after the flash, 01 02 13 01 before it; the UpgradeEndRequest was aborted and no other followed in 11 minutes"
+
+[[device.flash]]
+release = "1.4.11-valve-zero"
+date = 2026-12-27
+installed_file_version = 5129
+mcu_version = "1.3.3"
+mcu_version_evidence = "0xfc11/0x0011 reads 01 02 13 03 after the flash, and the motor closes against more load than before it; the UpgradeEndRequest was aborted and no other followed in 12 minutes"

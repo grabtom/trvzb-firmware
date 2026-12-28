@@ -194,4 +194,5 @@ Proven from the image unless marked.
 - The margin is not added back on opening. If the extra steps move the pin
   instead of stalling at the end stop, each cycle closes that much deeper
   (arithmetic proven, behaviour of the mechanism unknown): measure the opening
-  at which flow starts over several cycles before relying on it.
+  at which flow starts over several cycles before relying on it. First
+  measurement: [experiments.md](experiments.md), section 5.
